@@ -1889,9 +1889,9 @@ function renderPBs(){
     const logged=state.catches.filter(c=>inScope(anglerOf(c))).length;
     html+='<div class="card pb-empty">'+icon('trophy',44)+'<h3>No PBs yet</h3>'+
     '<p class="sub">'+(logged?logged+' fish logged, none weighed yet.':'No fish logged yet.')+
-    ' Log a fish with an exact weight, or add a PB record (weight lb/oz or length cm, photo optional) and the biggest of each type lands here automatically. Estimated weights never count.</p>'+
-    '<button class="act lime" onclick="openPbRecordForm(null,this)">Add a PB record</button> '+
-    '<button class="act blue" onclick="goSection(\'log\')">Log a fish</button></div>';
+    ' PBs come from the hub log. Estimated weights never count.</p>'+
+    
+    '</div>';
   }else{
     html+=kicker('Trophy wall')+'<div class="pb-wall">'+winners.map(e=>
       '<div class="pb-card">'+fishPhotoHTML(e.photos||photosOf(e),e.species,'<span class="weight-pill exact pb">'+esc(pbMeasureLabel(e))+' · PB</span>')+
@@ -2035,7 +2035,7 @@ function renderTop(){
   $('#dayPill').innerHTML=(state.dayOffset===0?'Today '+d.getDate():d.toLocaleDateString('en-GB',{weekday:'short'})+' '+d.getDate())+'<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
   $('#speciesPill').innerHTML=esc(SPECIES[state.species].name)+'<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
   const v=venue();
-  $('#venuePill').innerHTML=(v?'<span class="dot"></span><span>'+esc(v.name)+'</span>':'<span>+ Add venue</span>')+'<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  $('#venuePill').innerHTML=(v?'<span class="dot"></span><span>'+esc(v.name)+'</span>':'<span>Primrose</span>')+'<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 }
 function render(){
   renderTop();
@@ -2263,7 +2263,7 @@ function drawVpMap(){
 }
 
 /* ---------- boot ---------- */
-document.addEventListener('DOMContentLoaded',async()=>{
+const __boot=async()=>{
   $('#burger').onclick=()=>setDrawer(!$('#drawer').classList.contains('open'));
   $('#drawerScrim').onclick=()=>setDrawer(false);
   const dc=$('#drawerClose'); if(dc)dc.onclick=()=>setDrawer(false);
@@ -2279,6 +2279,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
   render();
   const v=venue(); if(v)await fetchWeather(v);
   render();
-});
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',__boot);else __boot();
 
-;['openCatchForm','openPbRecordForm','deleteCatch','deletePbRecord','deleteVenue','renameVenue','saveCurrentSpot','useCurrentLocation','addSling','deleteSling','saveWeighToLog','exportData','importData','toggleFavouriteById','toggleFoundFavourite','toggleVenueFavourite','addFavouriteVenue','addFoundVenue'].forEach(n=>{window[n]=()=>{};});
+;['openCatchForm','openPbRecordForm','deleteCatch','deletePbRecord','deleteVenue','renameVenue','saveCurrentSpot','useCurrentLocation','addSling','deleteSling','saveWeighToLog','exportData','importData','toggleFavouriteById','toggleFoundFavourite','toggleVenueFavourite','addFavouriteVenue','addFoundVenue','addExample'].forEach(n=>{window[n]=()=>{};});

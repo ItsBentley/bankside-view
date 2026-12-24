@@ -21,7 +21,7 @@
     <div class="greeting"><b>Bankside</b><small>Arthur's view · read-only</small></div>
     <button class="pill" id="dayPill">Today</button>
     <button class="pill" id="speciesPill">General</button>
-    <button class="pill" id="venuePill">+ Add venue</button>
+    <button class="pill" id="venuePill">Primrose</button>
   </div>
 </header>
 <nav id="drawer" aria-label="Sections">
@@ -48,7 +48,7 @@
   <div class="scrim" id="sheetScrim"></div>
   <div class="panel" id="sheetPanel" role="dialog" aria-modal="true"></div>
 </div>
-<main id="main" class="shell"></main>
-<script>(async()=>{let s="";for(let i=1;i<=9;i++){s+=await (await fetch("app-part"+i+".txt?v=448672178164")).text()}eval(s)})()</script>
+<main id="main" class="shell"><p style="padding:24px">Loading Bankside…</p></main>
+<script>(async()=>{try{const bufs=await Promise.all([1,2,3,4,5,6,7,8,9].map(i=>fetch("app-part"+i+".txt?v=9656a0679ad3").then(r=>{if(!r.ok)throw new Error("part "+i+" "+r.status);return r.arrayBuffer()})));const total=bufs.reduce((a,b)=>a+b.byteLength,0);const bytes=new Uint8Array(total);let o=0;for(const b of bufs){bytes.set(new Uint8Array(b),o);o+=b.byteLength}const sc=document.createElement("script");sc.textContent=new TextDecoder().decode(bytes);document.body.appendChild(sc);}catch(e){document.getElementById("main").innerHTML='<p style="padding:24px">Could not load Bankside ('+e.message+'). Pull to refresh.</p>';}})()</script>
 </body>
 </html>
