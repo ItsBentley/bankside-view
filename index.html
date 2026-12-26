@@ -50,6 +50,6 @@
   <div class="panel" id="sheetPanel" role="dialog" aria-modal="true"></div>
 </div>
 <main id="main" class="shell"><p style="padding:24px">Loading Bankside…</p></main>
-<script>(async()=>{try{const bufs=await Promise.all([1,2,3,4,5,6,7,8,9].map(i=>fetch("app-part"+i+".txt?v=d5a31a7de97b").then(r=>{if(!r.ok)throw new Error("part "+i+" "+r.status);return r.arrayBuffer()})));const total=bufs.reduce((a,b)=>a+b.byteLength,0);const bytes=new Uint8Array(total);let o=0;for(const b of bufs){bytes.set(new Uint8Array(b),o);o+=b.byteLength}const sc=document.createElement("script");sc.textContent=new TextDecoder().decode(bytes);document.body.appendChild(sc);}catch(e){document.getElementById("main").innerHTML='<p style="padding:24px">Could not load Bankside Static ('+e.message+'). Pull to refresh.</p>';}})()</script>
+<script>(async()=>{try{const bufs=await Promise.all([1,2,3,4,5,6,7,8,9].map(i=>fetch("app-part"+i+".txt?v=ab3b40c21a37").then(r=>{if(!r.ok)throw new Error("part "+i+" "+r.status);return r.arrayBuffer()})));const total=bufs.reduce((a,b)=>a+b.byteLength,0);const bytes=new Uint8Array(total);let o=0;for(const b of bufs){bytes.set(new Uint8Array(b),o);o+=b.byteLength}const sc=document.createElement("script");sc.textContent=new TextDecoder().decode(bytes);document.body.appendChild(sc);}catch(e){document.getElementById("main").innerHTML='<p style="padding:24px">Could not load Bankside Static ('+e.message+'). Pull to refresh.</p>';}})()</script>
 </body>
 </html>
